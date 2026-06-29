@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Функциональный Slack Loader</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Кнопка переключения темы -->
+    <button id="theme-toggle" class="theme-btn" aria-label="Переключить тему">
+        <span class="icon-light">🌙</span>
+        <span class="icon-dark hidden">☀️</span>
+    </button>
+
+    <main class="app-container">
+        <!-- Экран загрузки -->
+        <section class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+            <p class="loadingtext" id="loading-text">Подключение к рабочему пространству...</p>
+            <span class="loadingauthor">- Ваша команда разработки</span>
+
+            <!-- Сам спиннер -->
+            <div class="loadinganim" id="spinner" aria-hidden="true"></div>
+
+            <!-- Прогресс-бар -->
+            <div class="progress-bar">
+                <div class="progress-barfill" id="progress-fill"></div>
+            </div>
+            <p class="progress-text" id="progress-text">0%</p>
+        </section>
+
+        <!-- Главный экран (появляется после загрузки) -->
+        <section class="main-content hidden" id="main-content">
+            <h1>Добро пожаловать в Slack! 🎉</h1>
+            <p>Загрузка завершена. Теперь вы можете начать общение.</p>
+            <button id="reload-btn" class="btn">Симулировать загрузку снова</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
